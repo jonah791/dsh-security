@@ -1,0 +1,4 @@
+- insert:
+    - id: agent-security-domain
+      name: dsh-security
+      config: {}

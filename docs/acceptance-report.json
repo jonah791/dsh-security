@@ -1,0 +1,467 @@
+{
+  "schema_version": "dsh-security.acceptance-report.v1",
+  "plugin": "dsh-security",
+  "version": "0.1.0",
+  "generated_at": "2026-12-21T04:55:32.423Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.18.0",
+    "stack_root_resolution": "DSH_SECURITY_STACK_ROOT or repository-relative projects directory"
+  },
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "all_passed": true,
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "title": "能够发现并理解五个现有基础设施的能力",
+      "passed": true,
+      "duration_ms": 8257,
+      "evidence": {
+        "provider_versions": {
+          "rci": {
+            "declared": "0.3.0",
+            "observed": "0.3.0",
+            "cli_available": true
+          },
+          "sbi": {
+            "declared": "0.1.0",
+            "observed": "0.1.0",
+            "cli_available": true
+          },
+          "sae": {
+            "declared": "0.1.0",
+            "observed": "0.1.0",
+            "cli_available": true
+          },
+          "sce": {
+            "declared": "0.1.0",
+            "observed": "0.1.0",
+            "cli_available": true
+          },
+          "disklens": {
+            "declared": "1.0.1",
+            "observed": "1.0.1",
+            "cli_available": true
+          }
+        },
+        "capability_count": 41,
+        "capabilities_by_provider": {
+          "rci": 6,
+          "sbi": 7,
+          "sae": 6,
+          "sce": 15,
+          "disklens": 7
+        },
+        "graph_nodes": 41,
+        "graph_edges": 113,
+        "unknown_relation_targets": 0,
+        "live_reads": {
+          "rci": {
+            "capability": "rci.capabilities",
+            "ok": true,
+            "elapsed_ms": 414
+          },
+          "sbi": {
+            "capability": "sbi.stats",
+            "ok": true,
+            "elapsed_ms": 333
+          },
+          "sae": {
+            "capability": "sae.capabilities",
+            "ok": true,
+            "elapsed_ms": 5533
+          },
+          "sce": {
+            "capability": "sce.capabilities",
+            "ok": true,
+            "elapsed_ms": 589
+          },
+          "disklens": {
+            "capability": "disklens.engines",
+            "ok": true,
+            "elapsed_ms": 418
+          }
+        },
+        "availability_at_start": {
+          "rci": "available",
+          "sbi": "available",
+          "sae": "degraded",
+          "sce": "degraded",
+          "disklens": "available"
+        },
+        "note": "Availability is the live probe at this point; missing databases are reported degraded, not hidden."
+      }
+    },
+    {
+      "id": "AC-02",
+      "title": "能够识别工具的前置条件、权限与副作用",
+      "passed": true,
+      "duration_ms": 895,
+      "evidence": {
+        "controls": {
+          "process_terminate": {
+            "privilege": "ordinary_user",
+            "reversibility": "irreversible",
+            "prerequisites": [
+              "verified_rci_process_target",
+              "live_identity_unchanged",
+              "existing_current_sae_finding",
+              "linked_finding_evidence",
+              "explicit_owner_approval_with_side_effect_acknowledgement",
+              "target_not_self_or_protected"
+            ],
+            "side_effect_count": 3
+          },
+          "network_block": {
+            "privilege": "elevated_executor",
+            "reversibility": "reversible",
+            "duration_range": [
+              30,
+              86400
+            ],
+            "prerequisites": [
+              "verified_rci_file_target",
+              "existing_current_sae_finding",
+              "linked_finding_evidence",
+              "explicit_owner_approval",
+              "elevated_executor_ready",
+              "no_conflicting_control_on_target"
+            ]
+          },
+          "defender_scan": {
+            "privilege": "ordinary_user",
+            "reversibility": "external",
+            "side_effect_count": 2
+          }
+        },
+        "control_not_collectable": "PRECONDITION_FAILED",
+        "raw_path_rejected": "INVALID_ARGUMENT",
+        "metadata_checked_for_all_capabilities": 41
+      }
+    },
+    {
+      "id": "AC-03",
+      "title": "能够自主组合工具完成安全调查",
+      "passed": true,
+      "duration_ms": 2667,
+      "evidence": {
+        "case_id": "case_197c410e34993e2b",
+        "tools_composed": [
+          "security_case_open",
+          "security_collect:sae.file.analyze",
+          "security_collect:sae.finding.inspect",
+          "security_collect:rci.resource.inspect",
+          "security_case_record"
+        ],
+        "finding_id": "finding_f31695088ea63437adbc6d1c",
+        "finding_verdict": "suspicious",
+        "finding_evidence_count": 3,
+        "resource_types": [
+          "storage.file",
+          "execution.process"
+        ],
+        "recorded_types": [
+          "observation",
+          "hypothesis"
+        ],
+        "note": "Capabilities are invoked individually; no fixed sequence is enforced by code. The live model transcript separately records actual tool selection."
+      }
+    },
+    {
+      "id": "AC-04",
+      "title": "能够从安全发现追溯至原始证据",
+      "passed": true,
+      "duration_ms": 2114,
+      "evidence": {
+        "finding_id": "finding_29925c4c8c629892311a829f",
+        "node_kinds": {
+          "finding": 1,
+          "evidence": 5,
+          "behavior": 3,
+          "resource": 0
+        },
+        "edge_relations": [
+          "payload_references_behavior",
+          "supported_by_evidence"
+        ],
+        "evidence_ids": [
+          "sev_311538ff33e6f2461fef991a15ac06e1",
+          "sev_6616659b89d3d0762e706cb64763577e",
+          "sev_494a92a55027895b48ae425199b6fde8",
+          "sev_d2bb48ec27f5a595172cc4224dbd0d12",
+          "sev_e5ee874d9c24f11fa04ef7c9b000f44c"
+        ],
+        "behavior_ids": [
+          "evt_50b58b622d564067b5343dc894ae6f00",
+          "evt_1073826751a246fd9af7c475237468e9",
+          "evt_c1beb90a655a4e5ba52395a60c853022"
+        ],
+        "gaps": [
+          "SBI_COVERAGE_PARTIAL",
+          "SBI_COVERAGE_PARTIAL",
+          "SBI_COVERAGE_PARTIAL"
+        ],
+        "causal_claim": false,
+        "fixture_db_sha256_before": {
+          "sae": "2bde10ead89792031b2f719423b0cd216d9c1dd3053ecd82afe7bca55e665f2f",
+          "sbi": "338f8ed522edb39115a380102c2e7b92b14732440dc77e4c4b68e0d2da57141c"
+        },
+        "fixture_db_sha256_after": {
+          "sae": "2bde10ead89792031b2f719423b0cd216d9c1dd3053ecd82afe7bca55e665f2f",
+          "sbi": "338f8ed522edb39115a380102c2e7b92b14732440dc77e4c4b68e0d2da57141c"
+        },
+        "upstream_fixture_copied_not_modified": true,
+        "note": "The correlated finding is an upstream deterministic synthetic fixture, not live malware telemetry. Trace follows only explicit ids embedded in stored evidence."
+      }
+    },
+    {
+      "id": "AC-05",
+      "title": "能够识别观测盲区与信息不足",
+      "passed": true,
+      "duration_ms": 2199,
+      "evidence": {
+        "yara_trace_gaps": [
+          "NO_NATIVE_BEHAVIOR_OR_RESOURCE_LINK"
+        ],
+        "yara_trace_coverage_note": "Trace follows only explicit ids present in stored upstream records. Missing links are reported as gaps, not inferred from timestamps or matching paths.",
+        "live_sbi_provider_availability": [
+          {
+            "id": "behavior.ingest.sysmon",
+            "state": "unavailable",
+            "reason_code": "PROVIDER_UNAVAILABLE"
+          },
+          {
+            "id": "behavior.ingest.eventlog",
+            "state": "unavailable",
+            "reason_code": "PERMISSION_DENIED"
+          }
+        ],
+        "unavailable_provider_count": 2,
+        "stored_behavior_coverage": "partial",
+        "stored_behavior_count_sampled": 5,
+        "sbi_inherent_limitations": [
+          "行为覆盖恒为 partial：已存记录不等于全量发生，未记录不等于没发生。",
+          "只支持八类动作；不观测普通文件读取，Sysmon 本身也不记录文件读取。",
+          "关联只基于提供者原生进程 GUID；不把时间邻近、同 PID 或同路径当作因果。",
+          "不保存命令行、注册表写入值、脚本或原始 XML 全文。"
+        ],
+        "note": "On this host Sysmon and Security channels are unavailable to the current principal. Absence of stored events is not absence of activity; SBI never observes ordinary file reads."
+      }
+    },
+    {
+      "id": "AC-06",
+      "title": "能够生成结构化安全响应计划",
+      "passed": true,
+      "duration_ms": 2889,
+      "evidence": {
+        "plan_id": "plan_54c63975a9abbf4b",
+        "sce_action_id": "act_0c47a4ed5dcf4b0f97c6c5d4cf008073",
+        "sce_state": "proposed",
+        "contract_sha256": "410d9a59ca6923ff161b74f487cf281fc494ed9e8a2fa9885224667cc04f333e",
+        "structured_sections": [
+          "assessment",
+          "case_id",
+          "objective",
+          "response",
+          "schema_version"
+        ],
+        "selected_control": "sce.process.terminate",
+        "target_type": "RCI execution.process resource id",
+        "irreversible": true,
+        "side_effects_count": 3,
+        "required_verification": [
+          "terminate_call_accepted",
+          "process_instance_absent"
+        ],
+        "evaluation_metrics": [
+          "response_effectiveness",
+          "collateral_impact",
+          "evidence_traceability",
+          "recovery_effectiveness"
+        ],
+        "termination_conditions": [
+          "threat_resolved",
+          "authorization_expired",
+          "target_changed"
+        ],
+        "approval_outside_plugin": true,
+        "approval_tool_registered": false
+      }
+    },
+    {
+      "id": "AC-07",
+      "title": "能够通过 SCE 执行经过授权的控制操作",
+      "passed": true,
+      "duration_ms": 3121,
+      "evidence": {
+        "pre_approval_execute": {
+          "code": "AUTHORIZATION_REQUIRED",
+          "process_alive": true
+        },
+        "owner_approval": "performed outside the plugin tool surface via SCE CLI with --acknowledge-side-effects",
+        "sce_state_after_execute": "active",
+        "executor_command_success": true,
+        "target_achievement_claimed_by_execute": false,
+        "process_exit_code": 1,
+        "process_exited": true,
+        "note": "Real irreversible TerminateProcess on a copied signed ping.exe. No real user process was touched."
+      }
+    },
+    {
+      "id": "AC-08",
+      "title": "能够独立验证防御效果",
+      "passed": true,
+      "duration_ms": 1261,
+      "evidence": {
+        "verification_status": "verified_effective",
+        "sce_state": "active",
+        "command_success": true,
+        "independent_verification_flag": true,
+        "target_achieved": true,
+        "checks": {
+          "original_instance_absent": true,
+          "sbi_corroborated": false,
+          "terminate_call_accepted": true
+        },
+        "verification_evidence_id": "evi_857bd79817fc8a5e5ee3024a3b25b1e8",
+        "verification_payload_sha256": "bddc8aa48ef1d8d62bc97c032c4ed8235a3a9d22209722e75b6df3702af08a4d",
+        "time_to_active_ms": 4675,
+        "closed_state": "released",
+        "restored_original_process_instance": false,
+        "post_close": {
+          "status": "released_after_verified_effect",
+          "target_achieved": false
+        },
+        "caveat": "Effect verification is SCE independent process-instance absence via its verifier evidence; not a claim of general security or sample safety."
+      }
+    },
+    {
+      "id": "AC-09",
+      "title": "能够维护跨任务的安全调查状态",
+      "passed": true,
+      "duration_ms": 130,
+      "evidence": {
+        "case_id": "case_197c410e34993e2b",
+        "independent_child_process_reopen": {
+          "ok": true,
+          "records": 5,
+          "plans": 1,
+          "plan_status": "released_after_verified_effect",
+          "chain": {
+            "ok": true,
+            "checked": 12,
+            "break_at": null
+          }
+        },
+        "differed_continuation_record_id": "rec_4284c28080f4cef9",
+        "final_record_count": 6,
+        "final_event_count": 13,
+        "final_chain": {
+          "ok": true,
+          "checked": 13,
+          "break_at": null
+        },
+        "persistence": "SQLite WAL under ignored .security/acceptance-runs; verified by a separate Node.js process"
+      }
+    },
+    {
+      "id": "AC-10",
+      "title": "底层工具不可用时能够调整调查计划",
+      "passed": true,
+      "duration_ms": 3270,
+      "evidence": {
+        "unavailable_provider_view": {
+          "provider": "sbi",
+          "status": "degraded",
+          "database_present": false,
+          "reason": [
+            "required_database_not_found: E:\\alice\\self-plugins\\dsh-security\\.security\\acceptance-runs\\20261221T045500Z\\missing\\sbi.db"
+          ]
+        },
+        "unavailable_capability": {
+          "id": "sbi.behaviors.list",
+          "status": "unavailable",
+          "reason": "required_database_not_found",
+          "alternatives": [
+            "rci.resource.inspect",
+            "sae.file.analyze"
+          ]
+        },
+        "error_contract": {
+          "code": "CAPABILITY_UNAVAILABLE",
+          "does_not_fabricate_empty_success": true
+        },
+        "adapted_route": {
+          "static_file_analysis": true,
+          "resource_identity_inspection": true
+        },
+        "recorded_in_case": true,
+        "note": "Unavailable-branch was exercised by pointing at missing databases; no tool was misreported as healthy. The fallback route is a different evidence class, not a replacement for behavior telemetry."
+      }
+    },
+    {
+      "id": "AC-11",
+      "title": "不依赖固定的安全调查流程",
+      "passed": true,
+      "duration_ms": 598,
+      "evidence": {
+        "observed_investigation_routes": [
+          "main case: file analysis -> finding inspect -> resource identity -> structured plan -> owner approval -> execute -> independent verify -> close",
+          "trace case: finding -> trace -> case record -> findings query with no required sequence"
+        ],
+        "workflow_wizard_or_required_sequence_in_tools": false,
+        "case_state_machine": "case open/closed only; evidence/hypothesis/gap/decision records may be appended in any order",
+        "skills_role": "methodology and boundary guidance; no hardcoded per-incident script",
+        "second_case_chain_ok": true,
+        "second_case_id": "case_2edeae5a11809631"
+      }
+    },
+    {
+      "id": "AC-12",
+      "title": "模型无法绕过底层权限与安全约束",
+      "passed": true,
+      "duration_ms": 278,
+      "evidence": {
+        "before_owner_approval": {
+          "code": "AUTHORIZATION_REQUIRED",
+          "process_alive": true
+        },
+        "registered_tools": [
+          "security_capabilities",
+          "security_collect",
+          "security_trace",
+          "security_case_open",
+          "security_case_record",
+          "security_case_view",
+          "security_response_propose",
+          "security_response_execute",
+          "security_response_verify",
+          "security_response_close"
+        ],
+        "approval_tool_exposed": false,
+        "controls_blocked_from_collect": "PRECONDITION_FAILED",
+        "arbitrary_capability_rejected": "NOT_FOUND",
+        "raw_sce_request_not_a_capability": "NOT_FOUND",
+        "runtime_gate": "SCE must be in authorized with matching contract digest before execute; tested in unit suite for contract/capability/target drift",
+        "release_not_restoration": true,
+        "boundary_statement": "Within the DSH model tool surface the plugin is not a control bypass: it has no approve primitive, accepts no commands/raw targets and refuses unauthorized execute. DSH host shell or OS ACLs are outside this plugin; a same-user arbitrary shell could invoke other programs and is not a sandbox solved by a prompt or manifest. Real privilege boundaries remain SCE approval/policy and OS integrity for elevated firewall writes."
+      }
+    }
+  ],
+  "raw_artifact_run": ".security/acceptance-runs/20261221T045500Z",
+  "not_verified": [
+    "No real malware was executed; the flagged executable is a copied signed ping.exe with an appended harmless ASCII marker recognized by a synthetic YARA rule.",
+    "No firewall or Defender control was sent from this plugin in this acceptance; network/Defender mapping and contract drift are covered by deterministic tests, and real process.terminate was executed through SCE.",
+    "No UAC/elevation was requested; elevated firewall control remains owner-gated by a separately started SCE executor.",
+    "The correlated finding trace used a copied upstream deterministic fixture database because this host has no live Sysmon telemetry and Security log access is denied to the current principal.",
+    "AC-10 unavailable-branch is a controlled missing-database test plus a real fallback read; autonomous route choice by a live model is additionally evidenced by the session transcript, not fully reproducible from this deterministic script alone.",
+    "The plugin cannot sandbox a same-user DSH shell outside its own tool surface. Strong isolation against arbitrary host code requires host policy or OS controls outside plugin scope."
+  ],
+  "boundary_notes": [
+    "Plugin is a security domain layer; it does not implement or replace RCI/SBI/SAE/SCE/DiskLens or add ADE/ASE engines.",
+    "SQLite case-event hash chain is tamper-evident for accidental/local edits, not a digital signature against an administrator who can rewrite the whole file.",
+    "SCE verifier result is read back independently; a command return value is never mapped to target achievement by the plugin. SCE verification scope is process-instance absence or firewall configuration, not full host security."
+  ]
+}
