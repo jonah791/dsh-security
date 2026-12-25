@@ -129,4 +129,4 @@ scripts/acceptance.mjs
 tests/                20 条 node:test
 ```
 
-许可证：MIT（见仓库 LICENSE 如存在；当前插件为内部开发资产）。
+许可证：PolyForm Noncommercial License 1.0.0（源码可用、禁止商业使用；见仓库 LICENSE）。
